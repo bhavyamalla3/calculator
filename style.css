@@ -3,48 +3,53 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: #2f3640;
-  margin: 0;
+  background: #f0f0f0;
   font-family: Arial, sans-serif;
 }
 
 .calculator {
-  background: #f5f6fa;
+  background: #222;
   padding: 20px;
   border-radius: 10px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.2);
-  width: 320px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
 
-#display {
-  width: 100%;
-  height: 50px;
-  font-size: 24px;
-  text-align: right;
+.display {
+  background: #000;
+  color: #0f0;
+  font-size: 2em;
   padding: 10px;
-  margin-bottom: 15px;
-  border: none;
-  background: #dcdde1;
+  text-align: right;
   border-radius: 5px;
+  margin-bottom: 10px;
+  min-width: 220px;
 }
 
 .buttons {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, 60px);
   gap: 10px;
 }
 
 button {
-  padding: 15px 0;
-  font-size: 18px;
+  padding: 15px;
+  font-size: 1.2em;
   border: none;
-  background: #7f8fa6;
-  color: white;
-  border-radius: 8px;
+  border-radius: 5px;
   cursor: pointer;
-  transition: background-color 0.3s;
 }
 
-button:hover {
-  background: #718093;
+button.operator {
+  background: #ff9500;
+  color: white;
+}
+
+button.number {
+  background: #333;
+  color: white;
+}
+
+button.clear {
+  background: #ff3b30;
+  color: white;
 }
