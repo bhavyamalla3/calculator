@@ -16,6 +16,21 @@ body {
               0 8px 20px rgba(0,0,0,0.3);
 }
 
+.history {
+  background: #222;
+  color: #ccc;
+  font-size: 1em;
+  padding: 5px 10px;
+  text-align: right;
+  border-radius: 6px;
+  margin-bottom: 5px;
+  min-width: 280px;
+  height: 25px;
+  overflow-x: auto;
+  box-shadow: inset 0 1px 3px rgba(255,255,255,0.2),
+              inset 0 -1px 3px rgba(0,0,0,0.3);
+}
+
 .display {
   background: #222;
   color: #0f0;
@@ -51,43 +66,11 @@ button:active {
   transform: translateY(2px);
 }
 
-/* Number buttons (gray) */
-button.number {
-  background: #e0e0e0;
-  color: #000;
-}
+button.number { background: #e0e0e0; color: #000; }
+button.operator { background: #ff9500; color: white; }
+button.equal { background: #0a84ff; color: white; grid-row: span 2; }
+button.clear { background: #ff3b30; color: white; }
+button.zero { grid-column: span 2; }
+button.memory { background: #b0b0b0; color: #000; }
 
-/* Operator buttons (orange) */
-button.operator {
-  background: #ff9500;
-  color: white;
-}
-
-/* Equal button (blue) */
-button.equal {
-  background: #0a84ff;
-  color: white;
-  grid-row: span 2;
-}
-
-/* Clear button (red) */
-button.clear {
-  background: #ff3b30;
-  color: white;
-}
-
-/* Zero button spans 2 columns */
-button.zero {
-  grid-column: span 2;
-}
-
-/* Memory buttons (light gray) */
-button.memory {
-  background: #b0b0b0;
-  color: #000;
-}
-
-/* Hover effect */
-button:hover {
-  filter: brightness(1.15);
-}
+button:hover { filter: brightness(1.15); }
