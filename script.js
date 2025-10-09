@@ -1,46 +1,69 @@
-let display = document.getElementById('display');
-let historyDisplay = document.getElementById('history');
-let currentInput = '';
-let memory = 0;
+document.addEventListener('DOMContentLoaded', () => {
+  const display = document.getElementById('display');
+  const historyDisplay = document.getElementById('history');
+  let currentInput = '';
+  let memory = 0;
 
-function updateDisplay() {
-  display.textContent = currentInput || '0';
-}
-
-// Numbers and operators
-function appendNumber(num) {
-  currentInput += num;
-  updateDisplay();
-}
-
-function appendOperator(op) {
-  if (currentInput === '') return;
-  let lastChar = currentInput.slice(-1);
-  if ('+-*/'.includes(lastChar)) currentInput = currentInput.slice(0, -1);
-  currentInput += op;
-  updateDisplay();
-}
-
-function clearDisplay() {
-  currentInput = '';
-  historyDisplay.textContent = '';
-  updateDisplay();
-}
-
-function calculateResult() {
-  try {
-    let result = eval(currentInput);
-    historyDisplay.textContent = currentInput + ' =';
-    currentInput = result.toString();
-    updateDisplay();
-  } catch {
-    display.textContent = 'Error';
-    currentInput = '';
+  function updateDisplay() {
+    display.textContent = currentInput || '0';
   }
-}
 
-// Memory functions
-function memoryClear() { memory = 0; }
-function memoryRecall() { appendNumber(memory.toString()); }
-function memoryAdd() { memory += parseFloat(eval(currentInput) || 0); }
-function memorySubtract() { memory -= parseFloat(eval(currentInput) || 0); }
+  function appendNumber(num) {
+    currentInput += num;
+    updateDisplay();
+  }
+
+  function appendOperator(op) {
+    if (currentInput === '') return;
+    const lastChar = currentInput.slice(-1);
+    if ('+-*/'.includes(lastChar)) currentInput = currentInput.slice(0, -1);
+    currentInput += op;
+    updateDisplay();
+  }
+
+  function clearDisplay() {
+    currentInput = '';
+    historyDisplay.textContent = '';
+    updateDisplay();
+  }
+
+  function calculateResult() {
+    try {
+      const result = eval(currentInput).toString();
+      historyDisplay.textContent = currentInput + ' =';
+      currentInput = result;
+      updateDisplay();
+    } catch {
+      display.textContent = 'Error';
+      currentInput = '';
+    }
+  }
+
+  // Memory functions
+  function memoryClear() { memory = 0; }
+  function memoryRecall() { appendNumber(memory.toString()); }
+  function memoryAdd() { memory += parseFloat(eval(currentInput) || 0); }
+  function memorySubtract() { memory -= parseFloat(eval(currentInput) || 0); }
+
+  // Keyboard support
+  document.addEventListener('keydown', e => {
+    if ((e.key >= '0' && e.key <= '9') || e.key === '.') appendNumber(e.key);
+    else if ('+-*/'.includes(e.key)) appendOperator(e.key);
+    else if (e.key === 'Enter' || e.key === '=') calculateResult();
+    else if (e.key === 'Backspace') {
+      currentInput = currentInput.slice(0, -1);
+      updateDisplay();
+    }
+    else if (e.key.toLowerCase() === 'c') clearDisplay();
+  });
+
+  // Expose functions globally for buttons
+  window.appendNumber = appendNumber;
+  window.appendOperator = appendOperator;
+  window.clearDisplay = clearDisplay;
+  window.calculateResult = calculateResult;
+  window.memoryClear = memoryClear;
+  window.memoryRecall = memoryRecall;
+  window.memoryAdd = memoryAdd;
+  window.memorySubtract = memorySubtract;
+});
