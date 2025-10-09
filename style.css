@@ -3,53 +3,91 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: #f0f0f0;
-  font-family: Arial, sans-serif;
+  background: #d0d0d0;
+  font-family: 'Verdana', sans-serif;
 }
 
 .calculator {
-  background: #222;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  background: #c0c0c0;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: inset -4px -4px 10px rgba(255,255,255,0.5),
+              inset 4px 4px 10px rgba(0,0,0,0.2),
+              0 8px 20px rgba(0,0,0,0.3);
 }
 
 .display {
-  background: #000;
+  background: #222;
   color: #0f0;
   font-size: 2em;
-  padding: 10px;
+  padding: 15px;
   text-align: right;
-  border-radius: 5px;
-  margin-bottom: 10px;
-  min-width: 220px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  min-width: 280px;
+  box-shadow: inset 0 3px 5px rgba(255,255,255,0.2),
+              inset 0 -3px 5px rgba(0,0,0,0.3);
+  overflow-x: auto;
 }
 
 .buttons {
   display: grid;
-  grid-template-columns: repeat(4, 60px);
+  grid-template-columns: repeat(4, 65px);
   gap: 10px;
 }
 
 button {
-  padding: 15px;
-  font-size: 1.2em;
+  padding: 18px;
+  font-size: 1.3em;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
+  box-shadow: 0 4px #888;
+  transition: all 0.1s;
 }
 
+button:active {
+  box-shadow: 0 2px #555;
+  transform: translateY(2px);
+}
+
+/* Number buttons (gray) */
+button.number {
+  background: #e0e0e0;
+  color: #000;
+}
+
+/* Operator buttons (orange) */
 button.operator {
   background: #ff9500;
   color: white;
 }
 
-button.number {
-  background: #333;
+/* Equal button (blue) */
+button.equal {
+  background: #0a84ff;
   color: white;
+  grid-row: span 2;
 }
 
+/* Clear button (red) */
 button.clear {
   background: #ff3b30;
   color: white;
+}
+
+/* Zero button spans 2 columns */
+button.zero {
+  grid-column: span 2;
+}
+
+/* Memory buttons (light gray) */
+button.memory {
+  background: #b0b0b0;
+  color: #000;
+}
+
+/* Hover effect */
+button:hover {
+  filter: brightness(1.15);
 }
